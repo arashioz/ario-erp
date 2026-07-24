@@ -1,0 +1,51 @@
+export class FixedPriceItemDto {
+  product: string;
+  wholesalePrice?: number;
+  retailPrice?: number;
+}
+
+export class PackageRuleItemDto {
+  product: string;
+  minQuantity: number;
+}
+
+export class PackageRuleDto {
+  name: string;
+  items: PackageRuleItemDto[];
+  discountPercent?: number;
+  fixedPackagePrice?: number;
+}
+
+export class CreateFestivalDto {
+  name: string;
+  description?: string;
+  startDate: string;
+  endDate: string;
+  pricingModel: 'fixed' | 'percentage' | 'package';
+  wholesalePercentage?: number;
+  retailPercentage?: number;
+  discountPercent?: number;
+  fixedPrices?: FixedPriceItemDto[];
+  packageRules?: PackageRuleDto[];
+  customerType?: 'retail' | 'wholesale' | 'both';
+  priority?: number;
+  isActive?: boolean;
+  linkedSalesPlan?: string;
+}
+
+export class UpdateFestivalDto {
+  name?: string;
+  description?: string;
+  startDate?: string;
+  endDate?: string;
+  pricingModel?: 'fixed' | 'percentage' | 'package';
+  wholesalePercentage?: number;
+  retailPercentage?: number;
+  discountPercent?: number;
+  fixedPrices?: FixedPriceItemDto[];
+  packageRules?: PackageRuleDto[];
+  customerType?: 'retail' | 'wholesale' | 'both';
+  priority?: number;
+  isActive?: boolean;
+  linkedSalesPlan?: string;
+}

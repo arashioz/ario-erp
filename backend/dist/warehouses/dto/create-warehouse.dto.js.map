@@ -1,0 +1,1 @@
+{"version":3,"file":"create-warehouse.dto.js","sourceRoot":"","sources":["../../../src/warehouses/dto/create-warehouse.dto.ts"],"names":[],"mappings":";;;AAEA,MAAa,kBAAkB;IAC7B,IAAI,CAAS;IACb,OAAO,CAAU;IACjB,OAAO,CAAU;IACjB,KAAK,CAAU;CAChB;AALD,gDAKC;AAED,MAAa,kBAAkB;IAC7B,IAAI,CAAU;IACd,OAAO,CAAU;IACjB,OAAO,CAAU;IACjB,KAAK,CAAU;IACf,QAAQ,CAAW;CACpB;AAND,gDAMC"}

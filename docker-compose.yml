@@ -1,0 +1,54 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    # پورت داخلی شبکه Docker — لوکال 27017 برای mongod سیستم آزاد می‌ماند
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      MONGODB_URI: mongodb://mongodb:27017/ario_db
+      CORS_ORIGIN: http://localhost:3000,http://localhost:3001
+      ADMIN_DELETE_PASSWORD: ario-delete-2026
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      - backend_uploads:/app/uploads
+
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3002
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3002
+      API_INTERNAL_URL: http://backend:3002
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin123
+      # رمز حذف فاکتور/سفارش (فرانت هم همین را می‌داند از طریق پرامپت کاربر)
+    depends_on:
+      - backend
+      - seed
+
+volumes:
+  mongodb_data:
+  backend_uploads:
