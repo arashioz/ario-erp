@@ -1,0 +1,40 @@
+{
+  "name": "آریو قند",
+  "short_name": "آریو",
+  "description": "پلتفرم عمده‌فروشی و فاکتور آریو قند",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fafaf9",
+  "theme_color": "#d97706",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "shortcuts": [
+    {
+      "name": "پنل ادمین",
+      "url": "/admin",
+      "description": "داشبورد مدیریت"
+    },
+    {
+      "name": "بازاریاب",
+      "url": "/marketer/invoice",
+      "description": "فاکتور سبد خرید"
+    }
+  ]
+}

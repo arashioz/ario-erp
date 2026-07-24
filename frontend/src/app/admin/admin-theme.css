@@ -1,0 +1,113 @@
+/**
+ * Admin design tokens — Stripe / Linear inspired.
+ * Full RTL shell: sidebar on the right (inline-start).
+ */
+.admin-app {
+  --bg: #f7f8fa;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.07);
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --ring: rgba(37, 99, 235, 0.28);
+  --glow: rgba(37, 99, 235, 0.12);
+  --hero-spot: rgba(37, 99, 235, 0.08);
+  --chart: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --sidebar: #0b1220;
+  --sidebar-2: #111827;
+  --sidebar-fg: #e2e8f0;
+  --sidebar-muted: #94a3b8;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.08);
+  --sidebar-w: 16rem;
+  --sidebar-w-collapsed: 4.5rem;
+  --header-h: 4rem;
+  direction: rtl;
+  text-align: right;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  background-image: none;
+}
+
+html.dark .admin-app {
+  --bg: #070a12;
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.12);
+  --surface: #0f1524;
+  --surface-2: #151c2e;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --ring: rgba(59, 130, 246, 0.35);
+  --glow: rgba(59, 130, 246, 0.16);
+  --hero-spot: rgba(59, 130, 246, 0.1);
+  --chart: #3b82f6;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --sidebar: #05070e;
+  --sidebar-2: #0a0f1a;
+  --sidebar-fg: #e2e8f0;
+  --sidebar-muted: #64748b;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.admin-app .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-app .btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.admin-app .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  opacity: 1;
+}
+
+.admin-app .btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.admin-app .form-input:focus,
+.admin-app .form-select:focus,
+.admin-app .form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.admin-app .badge-info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.admin-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-panel:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.admin-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
